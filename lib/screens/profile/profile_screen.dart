@@ -5,13 +5,20 @@ import 'package:provider/provider.dart';
 import '../auth/landing_screen.dart';
 import 'package:car_store/screens/profile/settings_screen.dart';
 import '../../main.dart'; // ThemeNotifier
+import 'package:car_store/screens/buy/payment_screen.dart'; 
 
 class ProfilePage extends StatefulWidget {
   final TextEditingController nameController;
   final TextEditingController emailController;
   final TextEditingController phoneController;
   final String role;
-  const ProfilePage({super.key, required this.nameController, required this.emailController, required this.phoneController, required this.role});
+  const ProfilePage({
+    super.key,
+    required this.nameController,
+    required this.emailController,
+    required this.phoneController,
+    required this.role,
+  });
 
   @override
   State<ProfilePage> createState() => _ProfilePageState();
@@ -135,7 +142,8 @@ class _ProfilePageState extends State<ProfilePage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(_name, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: textDark)),
+                            Text(_name,
+                                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: textDark)),
                             const SizedBox(height: 5),
                             Text(_role, style: TextStyle(fontSize: 14, color: textLight)),
                           ],
@@ -196,7 +204,20 @@ class _ProfileMenu extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 10),
       children: [
         _MenuItem(icon: Icons.favorite_border, text: "Favorites", onTap: () {}),
-        _MenuItem(icon: Icons.account_balance_wallet_outlined, text: "Payments", onTap: () {}),
+        _MenuItem(
+          icon: Icons.account_balance_wallet_outlined,
+          text: "Payments",
+          onTap: () {
+            // 👈 Navigate to PaymentScreen
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const PaymentScreen(),
+                // لو عندك بيانات سيارة تقدر تمررها كـ car: carData
+              ),
+            );
+          },
+        ),
         _MenuItem(
           icon: Icons.edit_outlined,
           text: "Setting",
@@ -208,7 +229,8 @@ class _ProfileMenu extends StatelessWidget {
           icon: Icons.logout,
           text: "Logout",
           onTap: () {
-            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const LandingScreen()), (route) => false);
+            Navigator.pushAndRemoveUntil(
+                context, MaterialPageRoute(builder: (_) => const LandingScreen()), (route) => false);
           },
         ),
       ],
