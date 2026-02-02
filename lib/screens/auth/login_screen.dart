@@ -1,4 +1,6 @@
+import 'package:car_store/widgets/custom_app_bar.dart';
 import 'package:flutter/material.dart';
+import '../../widgets/cards/sign_up_with_card.dart';
 import 'verify_otp_screen.dart';
 import 'create_account_screen.dart';
 import '../../widgets/button_app.dart';
@@ -23,14 +25,13 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // هنا بنعمل Controller مؤقت للـ TextField لو عايزين نعرض قيمة موجودة
     final TextEditingController phoneFieldController =
     TextEditingController(text: phoneController.text);
 
     return Scaffold(
+      appBar: CustomAppBar(),
       body: Stack(
         children: [
-          // الخلفية
           SizedBox.expand(
             child: Image.asset(
               'assets/images/carr.jpg',
@@ -61,14 +62,12 @@ class LoginScreen extends StatelessWidget {
                   controller: phoneFieldController,
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 40),
 
                 ButtonApp(
                   title: "Get OTP",
                   onPressed: () {
-                    // حدث قيمة الـ phoneController بالقيمة اللي المستخدم كتبها
                     phoneController.text = phoneFieldController.text;
-
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -92,11 +91,26 @@ class LoginScreen extends StatelessWidget {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const CreateAccountScreen(),
+                        builder: (contex) => const CreateAccountScreen(),
                       ),
                     );
                   },
                 ),
+                SizedBox(height: 40),
+                Align(
+                  alignment: Alignment.center,
+                  child: Text(
+                    "Or",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                      fontFamily: "Montserrat",
+                    ),
+                  ),
+                ),
+                SizedBox(height: 50),
+                SignUpWithCard(),
               ],
             ),
           ),

@@ -1,7 +1,8 @@
+import 'package:car_store/widgets/cards/custom_search_bar.dart';
 import 'package:flutter/material.dart';
 
-class HomeScreenTwo extends StatelessWidget {
-  const HomeScreenTwo({super.key});
+class BuyHomeScreen extends StatelessWidget {
+  const BuyHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -31,25 +32,7 @@ class HomeScreenTwo extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Search Field
-            Container(
-              height: 55,
-              decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: TextField(
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  hintText: "Search...",
-                  hintStyle: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
-                  ),
-                  prefixIcon: const Icon(Icons.search, color: Colors.white),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
-                ),
-              ),
-            ),
+            CustomSearchBar(),
 
             const SizedBox(height: 20),
 

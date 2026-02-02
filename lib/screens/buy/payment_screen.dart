@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../main.dart';
-import 'package:car_store/screens/buy/payment_screen.dart'; // ThemeNotifier
+import 'package:car_store/screens/buy/payment_screen.dart';
 
 class PaymentScreen extends StatelessWidget {
   final Map<String, dynamic>? car;

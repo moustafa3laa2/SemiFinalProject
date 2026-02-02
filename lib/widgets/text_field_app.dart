@@ -44,12 +44,13 @@ class _TextFieldAppState extends State<TextFieldApp> {
           widget.title,
           style: const TextStyle(
             color: Colors.white,
-            fontSize: 14,
+            fontSize: 20,
             fontWeight: FontWeight.bold,
+            fontFamily: "Montserrat"
           ),
         ),
 
-        const SizedBox(height: 8),
+        const SizedBox(height: 20),
 
         TextField(
           controller: widget.controller,

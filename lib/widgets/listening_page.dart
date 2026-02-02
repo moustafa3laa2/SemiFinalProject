@@ -1,3 +1,5 @@
+import 'package:car_store/screens/buy/book_now_screen.dart';
+import 'package:car_store/widgets/cards/custom_search_bar.dart';
 import 'package:flutter/material.dart';
 import '../models/car_model.dart';
 import 'cards/car_card.dart';
@@ -24,7 +26,6 @@ class _ListingPageState extends State<ListeningPage> {
 
   final List<String> locations = ["UAE", "USA", "EGYPT", "UK", "Canada"];
 
-  // ======= ALL CARS =======
 
   final List<Car> _allCars = [
 
@@ -264,22 +265,7 @@ class _ListingPageState extends State<ListeningPage> {
           // Search Bar
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(30),
-                border: Border.all(color: Colors.grey.shade400),
-              ),
-              child: const TextField(
-                decoration: InputDecoration(
-                  hintText: "Search Cars...",
-                  prefixIcon: Icon(Icons.search, color: Colors.grey),
-                  suffixIcon: Icon(Icons.search, color: Colors.black),
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 20),
-                ),
-              ),
-            ),
+            child: CustomSearchBar(),
           ),
 
           const SizedBox(height: 15),
@@ -332,6 +318,8 @@ class _ListingPageState extends State<ListeningPage> {
                   price: car.price,
                   imageUrl: car.imageUrl,
                   onBuyTap: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (context)=>BookNowScreen(name: car.title, details: car.subtitle, price: car.price, imageUrl: car.imageUrl)));
+
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(content: Text("Buying ${car.title}")),
                     );

@@ -22,7 +22,6 @@ class RequestOtpScreen extends StatefulWidget {
 class _RequestOtpScreenState extends State<RequestOtpScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  // هنا الكونترولرز كلها
   late TextEditingController nameController;
   late TextEditingController emailController;
   final TextEditingController phoneController = TextEditingController();
@@ -30,7 +29,6 @@ class _RequestOtpScreenState extends State<RequestOtpScreen> {
   @override
   void initState() {
     super.initState();
-    // تظبيط القيم الابتدائية
     nameController = TextEditingController(text: widget.name);
     emailController = TextEditingController(text: widget.email);
     phoneController.text = widget.phone;

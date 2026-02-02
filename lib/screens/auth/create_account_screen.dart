@@ -1,3 +1,5 @@
+import 'package:car_store/widgets/custom_app_bar.dart';
+import 'package:car_store/widgets/custom_text_with_click.dart';
 import 'package:flutter/material.dart';
 import 'login_screen.dart';
 import '../../widgets/button_app.dart';
@@ -33,37 +35,11 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        title: const Text(
-          "Hello!",
-          style: TextStyle(
-            fontFamily: "Montserrat",
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-        ),
-        backgroundColor: Colors.black,
-        elevation: 0,
-        actions: [
-          IconButton(
-            onPressed: () => Navigator.pop(context),
-            icon: const Icon(
-              Icons.arrow_back_ios_new,
-              color: Colors.white,
-              size: 28,
-            ),
-          ),
-        ],
-      ),
+      appBar: CustomAppBar(),
       body: Stack(
         children: [
           SizedBox.expand(
-            child: Image.asset(
-              'assets/images/carr.jpg',
-              fit: BoxFit.cover,
-            ),
+            child: Image.asset('assets/images/carr.jpg', fit: BoxFit.cover),
           ),
 
           const GradientContainer(),
@@ -73,15 +49,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                const CustomTextRich(
-                  text1: "Create an ",
-                  text2: "account",
-                ),
-
+                const CustomTextRich(text1: "Create an ", text2: "account"),
                 const SizedBox(height: 20),
-
-                // ===== Name =====
                 TextFieldApp(
                   title: "Full Name",
                   hintText: "Enter your name",
@@ -90,10 +59,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   controller: nameController,
                   inputFormatters: const [],
                 ),
-
                 const SizedBox(height: 20),
-
-                // ===== Email =====
                 TextFieldApp(
                   title: "Email Address",
                   hintText: "Enter your email",
@@ -102,10 +68,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   controller: emailController,
                   inputFormatters: const [],
                 ),
-
                 const SizedBox(height: 20),
-
-                // ===== Phone =====
                 TextFieldApp(
                   title: "Mobile Number",
                   hintText: "Enter your mobile no",
@@ -114,10 +77,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   controller: phoneController,
                   inputFormatters: const [],
                 ),
-
                 const SizedBox(height: 20),
-
-                // ===== Password =====
                 TextFieldApp(
                   title: "Password",
                   hintText: "Enter your password",
@@ -126,18 +86,22 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                   controller: passwordController,
                   inputFormatters: const [],
                 ),
-
                 const SizedBox(height: 32),
-
-                // ===== Create Account Button =====
                 ButtonApp(
                   title: "Create an account",
                   onPressed: () {
-
-                    String? nameError = Validators.validateName(nameController.text);
-                    String? emailError = Validators.validateEmail(emailController.text);
-                    String? phoneError = Validators.validatePhone(phoneController.text);
-                    String? passwordError = Validators.validatePassword(passwordController.text);
+                    String? nameError = Validators.validateName(
+                      nameController.text,
+                    );
+                    String? emailError = Validators.validateEmail(
+                      emailController.text,
+                    );
+                    String? phoneError = Validators.validatePhone(
+                      phoneController.text,
+                    );
+                    String? passwordError = Validators.validatePassword(
+                      passwordController.text,
+                    );
 
                     if (nameError != null) {
                       showMessage(nameError);
@@ -163,7 +127,10 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (_) => LoginScreen(
-                          nameController: nameController, emailController: emailController, phoneController:phoneController, roleController: passwordController,
+                          nameController: nameController,
+                          emailController: emailController,
+                          phoneController: phoneController,
+                          roleController: passwordController,
                         ),
                       ),
                     );
@@ -171,43 +138,21 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                 ),
 
                 const SizedBox(height: 24),
-
-                // ===== Login Row =====
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text(
-                      "Already have an account ",
-                      style: TextStyle(
-                        fontFamily: "Montserrat",
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                CustomTextWithClick(
+                  text1: "Already have an account ",
+                  text2: "Login",
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginScreen(
+                        nameController: nameController,
+                        emailController: emailController,
+                        phoneController: phoneController,
+                        roleController: roleController,
                       ),
                     ),
-                    InkWell(
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => LoginScreen(
-                            nameController: nameController, emailController: emailController, phoneController: phoneController, roleController: roleController,
-                          ),
-                        ),
-                      ) ,
-
-                      child: const Text(
-                        "Login",
-                        style: TextStyle(
-                          fontFamily: "Montserrat",
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.orangeAccent,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-
                 const SizedBox(height: 40),
               ],
             ),

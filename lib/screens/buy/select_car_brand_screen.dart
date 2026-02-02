@@ -1,4 +1,5 @@
 import 'package:car_store/screens/profile/profile_screen.dart';
+import 'package:car_store/widgets/cards/custom_search_bar.dart';
 import 'package:car_store/widgets/listening_page.dart';
 import 'package:flutter/material.dart';
 
@@ -87,30 +88,13 @@ class _SelectCarBrandScreenState extends State<SelectCarBrandScreen> {
         ],
       ),
 
-      /// 📜 Body (ولا حرف اتغير)
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            /// 🔍 Search
-            Container(
-              height: 50,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade200,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: const TextField(
-                decoration: InputDecoration(
-                  hintText: "Search Cars...",
-                  prefixIcon: Icon(Icons.search, color: Colors.black54),
-                  border: InputBorder.none,
-                  contentPadding: EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
+            CustomSearchBar(),
             const SizedBox(height: 20),
 
-            /// 🚗 Brands Grid
             Expanded(
               child: GridView.builder(
                 itemCount: brandImages.length,
@@ -121,7 +105,7 @@ class _SelectCarBrandScreenState extends State<SelectCarBrandScreen> {
                   childAspectRatio: 1.2,
                 ),
                 itemBuilder: (context, index) {
-                  return GestureDetector(
+                  return InkWell(
                     onTap: () {
                       Navigator.push(
                         context,
@@ -162,7 +146,6 @@ class _SelectCarBrandScreenState extends State<SelectCarBrandScreen> {
               ),
             ),
 
-            /// 📋 Steps
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -226,7 +209,6 @@ class _SelectCarBrandScreenState extends State<SelectCarBrandScreen> {
         ),
       ),
 
-      /// ⬇️ Bottom Navigation Bar (الإضافة الوحيدة)
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
         type: BottomNavigationBarType.fixed,
@@ -235,7 +217,6 @@ class _SelectCarBrandScreenState extends State<SelectCarBrandScreen> {
         onTap: (index) {
           setState(() => _currentIndex = index);
 
-          // Navigation logic لاحقًا
           switch (index) {
             case 0:
               // Home

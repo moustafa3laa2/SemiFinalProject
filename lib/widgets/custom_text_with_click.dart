@@ -13,7 +13,8 @@ class CustomTextWithClick extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
           text1,

@@ -1,3 +1,6 @@
+import 'package:car_store/screens/buy/book_now_screen.dart';
+import 'package:car_store/screens/buy/buy_home_screen.dart';
+import 'package:car_store/screens/buy/payment_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'screens/auth/landing_screen.dart';
